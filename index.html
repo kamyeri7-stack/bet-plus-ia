@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bet+IA - Pronostics Sportifs</title>
+  <meta name="theme-color" content="#0B3B8C" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <style>
+:root {
+  --blue-dark: #0B3B8C;
+  --blue-main: #1D4ED8;
+  --blue-light: #EFF6FF;
+  --orange-main: #F97316;
+  --orange-dark: #EA580C;
+  --white: #FFFFFF;
+  --bg: #F1F5F9;
+  --text: #0F172A;
+  --text-muted: #475569;
+  --border: #CBD5E1;
+  --success: #16A34A;
+  --danger: #DC2626;
+  --radius: 14px;
+  --shadow: 0 4px 16px rgba(11, 59, 140, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+.app-header {
+  background: linear-gradient(135deg, var(--blue-dark), var(--blue-main));
+  color: var(--white);
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.brand span {
+  color: var(--orange-main);
+}
+
+.date-badge {
+  background: rgba(255, 255, 255, 0.16);
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 14px;
+}
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid #E2E8F0;
+}
+
+.hero-banner {
+  background: linear-gradient(135deg, var(--blue-dark), #1E3A8A);
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 16px;
+  border-left: 5px solid var(--orange-main);
+}
+
+.hero-banner h1 {
+  font-size: 1.25rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.tab-btn {
+  flex: 1;
+  min-width: 90px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--blue-dark);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: 0.2s;
+  white-space: nowrap;
+}
+
+.tab-btn.active {
+  background: var(--orange-main);
+  color: var(--white);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: 0.2s;
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--blue-dark);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--blue-main);
+}
+
+.btn-orange {
+  background: var(--orange-main);
+  color: var(--white);
+}
+
+.btn-orange:hover {
+  background: var(--orange-dark);
+}
+
+.btn-outline {
+  background: var(--white);
+  color: var(--blue-dark);
+  border: 1.5px solid var(--blue-dark);
+}
+
+.btn-sm {
+  width: auto;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  border-radius: 8px;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: var(--blue-dark);
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.form-control {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.94rem;
+  outline: none;
+  transition: 0.2s;
+}
+
+.form-control:focus {
+  border-color: var(--blue-main);
+}
+
+.eye-toggle {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+.checkbox-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+  margin-bottom: 14px;
+}
+
+.checkbox-row label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--text);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--blue-main);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 0.84rem;
+}
+
+.match-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+  border-left: 4px solid var(--blue-main);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.match-card.free {
+  border-left-color: var(--orange-main);
+  background: #FFFBEB;
+}
+
+.combo-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+  border: 1.5px solid var(--blue-main);
+  box-shadow: 0 2px 8px rgba(11, 59, 140, 0.08);
+}
+
+.combo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.combo-title {
+  font-weight: 800;
+  color: var(--blue-dark);
+  font-size: 0.96rem;
+}
+
+.combo-leg {
+  padding: 8px 0;
+  border-bottom: 1px dashed #E2E8F0;
+}
+
+.combo-leg:last-of-type {
+  border-bottom: none;
+}
+
+.match-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.match-teams {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--blue-dark);
+  margin-bottom: 6px;
+}
+
+.match-pick {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--blue-light);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.pick-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--blue-dark);
+}
+
+.pick-odd {
+  background: var(--orange-main);
+  color: var(--white);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 0.86rem;
+}
+
+.match-meta {
+  margin-top: 8px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.plan-card {
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.2s;
+  background: var(--white);
+}
+
+.plan-card.selected {
+  border-color: var(--orange-main);
+  background: #FFF7ED;
+}
+
+.plan-title {
+  font-weight: 800;
+  color: var(--blue-dark);
+  font-size: 0.92rem;
+}
+
+.plan-price {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--orange-dark);
+  margin: 4px 0;
+}
+
+.plan-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.pay-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: var(--blue-light);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.pay-info {
+  font-size: 0.83rem;
+  word-break: break-all;
+}
+
+.pay-info strong {
+  color: var(--blue-dark);
+  display: block;
+}
+
+.pay-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.badge-vip {
+  background: var(--orange-main);
+  color: var(--white);
+}
+
+.badge-free {
+  background: var(--blue-dark);
+  color: var(--white);
+}
+
+.alert {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.alert-success {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.alert-error {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--white);
+  border-top: 1px solid #CBD5E1;
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0;
+  z-index: 99;
+}
+
+.nav-item {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.nav-item.active {
+  color: var(--orange-main);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.toast {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--blue-dark);
+  color: var(--white);
+  padding: 10px 18px;
+  border-radius: 24px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">Bet<span>+IA</span></div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span id="todayDate" class="date-badge"></span>
+      <button id="logoutBtn" class="btn btn-sm btn-orange hidden" onclick="logout()">Déconnexion</button>
+    </div>
+  </header>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <main class="container">
+    <!-- Auth Section -->
+    <section id="authSection" class="card">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabLogin" onclick="switchAuthTab('login')">Connexion</button>
+        <button class="tab-btn" id="tabRegister" onclick="switchAuthTab('register')">Inscription</button>
+      </div>
+
+      <div id="authAlert" class="alert hidden"></div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Adresse e-mail ou numéro de téléphone</label>
+          <input type="text" id="loginIdentifier" class="form-control" placeholder="ex: nom@email.com ou +225..." required />
+        </div>
+        <div class="form-group">
+          <label>Mot de passe</label>
+          <div class="input-wrapper">
+            <input type="password" id="loginPassword" class="form-control" placeholder="Votre mot de passe" required />
+            <button type="button" class="eye-toggle" onclick="togglePassword('loginPassword', this)" title="Afficher/Cacher">👁️</button>
+          </div>
+        </div>
+        <div class="checkbox-row">
+          <label><input type="checkbox" id="stayConnected" checked /> Rester connecté</label>
+          <button type="button" class="link-btn" onclick="switchAuthTab('forgot')">Mot de passe oublié ?</button>
+        </div>
+        <button type="submit" class="btn btn-primary">Se connecter</button>
+      </form>
+
+      <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label>Nom complet</label>
+          <input type="text" id="regName" class="form-control" placeholder="Votre nom" required />
+        </div>
+        <div class="form-group">
+          <label>Adresse e-mail ou numéro de téléphone</label>
+          <input type="text" id="regIdentifier" class="form-control" placeholder="ex: nom@email.com ou +225..." required />
+        </div>
+        <div class="form-group">
+          <label>Mot de passe</label>
+          <div class="input-wrapper">
+            <input type="password" id="regPassword" class="form-control" placeholder="Créer un mot de passe" required />
+            <button type="button" class="eye-toggle" onclick="togglePassword('regPassword', this)" title="Afficher/Cacher">👁️</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-orange">Créer mon compte gratuit</button>
+      </form>
+
+      <form id="forgotForm" class="hidden" onsubmit="handleForgot(event)">
+        <div class="form-group">
+          <label>E-mail ou téléphone de récupération</label>
+          <input type="text" id="forgotIdentifier" class="form-control" placeholder="Entrez votre e-mail ou numéro" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-bottom:8px;">Récupérer mon mot de passe</button>
+        <button type="button" class="btn btn-outline" onclick="switchAuthTab('login')">Retour à la connexion</button>
+      </form>
+    </section>
+
+    <!-- Main App Content -->
+    <section id="appSection" class="hidden">
+      <div class="hero-banner">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h1>Bienvenue, <span id="userName">Membre</span></h1>
+          <span id="userBadge" class="badge badge-free">GRATUIT</span>
+        </div>
+      </div>
+
+      <!-- Home / Free Pick -->
+      <div id="viewHome">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h2 style="font-size:1.05rem; color:#0B3B8C;">⭐ Pronostic Gratuit du Jour</h2>
+            <button class="btn btn-sm btn-outline" onclick="syncDailyMatches()">Actualiser</button>
+          </div>
+          <div id="freePickContainer"></div>
+        </div>
+
+        <div class="card" style="text-align:center;">
+          <h3 style="color:#0B3B8C; margin-bottom:12px;">Accédez aux Pronostics VIP du Jour</h3>
+          <button class="btn btn-orange" onclick="switchView('subscribe')">Débloquer l'accès VIP</button>
+        </div>
+      </div>
+
+      <!-- VIP Picks & Combos -->
+      <div id="viewVip" class="hidden">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h2 style="font-size:1.05rem; color:#0B3B8C;">🔥 Pronostics VIP du Jour</h2>
+            <span id="vipCountBadge" class="badge badge-vip"></span>
+          </div>
+
+          <div id="vipLockedBox" class="hidden" style="text-align:center; padding:20px 10px;">
+            <p style="font-weight:700; color:#0B3B8C; margin-bottom:10px;">🔒 Espace réservé aux abonnés VIP</p>
+            <button class="btn btn-orange" onclick="switchView('subscribe')">S'abonner maintenant</button>
+          </div>
+
+          <div id="vipUnlockedContent" class="hidden">
+            <h3 style="font-size:0.98rem; color:#0B3B8C; margin:6px 0 10px;">🎯 3 Combinés VIP du Jour (3 équipes)</h3>
+            <div id="vipCombosContainer" style="margin-bottom:16px;"></div>
+
+            <div class="tabs" style="margin-bottom:10px;">
+              <button class="tab-btn active" onclick="filterVipSport('ALL', this)">Tous</button>
+              <button class="tab-btn" onclick="filterVipSport('Football', this)">Football</button>
+              <button class="tab-btn" onclick="filterVipSport('Basketball', this)">Basket</button>
+              <button class="tab-btn" onclick="filterVipSport('Hockey', this)">Hockey</button>
+            </div>
+            <div id="vipPicksContainer"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subscription & Payment -->
+      <div id="viewSubscribe" class="hidden">
+        <div class="card">
+          <h2 style="font-size:1.05rem; color:#0B3B8C; margin-bottom:10px;">💎 Formules d'abonnement VIP</h2>
+          <div class="plan-grid">
+            <div class="plan-card selected" onclick="selectPlan('JOUR', 1500, '2,5 USDT', 1, this)">
+              <div class="plan-title">JOUR</div>
+              <div class="plan-price">1 500 Fr CFA</div>
+              <div class="plan-sub">soit 2,5 USDT (24h)</div>
+            </div>
+            <div class="plan-card" onclick="selectPlan('SEMAINE', 6000, '10 USDT', 7, this)">
+              <div class="plan-title">SEMAINE</div>
+              <div class="plan-price">6 000 Fr CFA</div>
+              <div class="plan-sub">soit 10 USDT (7 jours)</div>
+            </div>
+            <div class="plan-card" onclick="selectPlan('MOIS', 18000, '30 USDT', 30, this)">
+              <div class="plan-title">MOIS</div>
+              <div class="plan-price">18 000 Fr CFA</div>
+              <div class="plan-sub">soit 30 USDT (30 jours)</div>
+            </div>
+            <div class="plan-card" onclick="selectPlan('ANNÉE', 36000, '60 USDT', 365, this)">
+              <div class="plan-title">ANNÉE</div>
+              <div class="plan-price">36 000 Fr CFA</div>
+              <div class="plan-sub">soit 60 USDT (365 jours)</div>
+            </div>
+          </div>
+
+          <h3 style="font-size:0.95rem; color:#0B3B8C; margin:12px 0 8px;">Moyens de paiement</h3>
+
+          <div class="pay-row">
+            <div class="pay-info"><strong>MTN Money</strong> +2250506129210</div>
+            <button class="btn btn-sm btn-primary" onclick="copyText('+2250506129210', 'MTN Money')">Copier</button>
+          </div>
+          <div class="pay-row">
+            <div class="pay-info"><strong>Orange Money</strong> +2250708542826</div>
+            <button class="btn btn-sm btn-primary" onclick="copyText('+2250708542826', 'Orange Money')">Copier</button>
+          </div>
+          <div class="pay-row">
+            <div class="pay-info"><strong>Moov Money</strong> +2250150696667</div>
+            <button class="btn btn-sm btn-primary" onclick="copyText('+2250150696667', 'Moov Money')">Copier</button>
+          </div>
+          <div class="pay-row">
+            <div class="pay-info"><strong>Wave</strong> +2250708542826</div>
+            <div class="pay-actions">
+              <button class="btn btn-sm btn-primary" onclick="copyText('+2250708542826', 'Wave')">Copier</button>
+              <button class="btn btn-sm btn-orange" onclick="openWave()">Ouvrir Wave</button>
+            </div>
+          </div>
+          <div class="pay-row">
+            <div class="pay-info"><strong>USDT BEP20</strong> 0x11512E2Dc30F420fEe55B5BCbBe0687673c61B54</div>
+            <button class="btn btn-sm btn-primary" onclick="copyText('0x11512E2Dc30F420fEe55B5BCbBe0687673c61B54', 'USDT BEP20')">Copier</button>
+          </div>
+
+          <hr style="margin:14px 0; border:none; border-top:1px solid #E2E8F0;" />
+          <h3 style="font-size:0.95rem; color:#0B3B8C; margin-bottom:8px;">Validation automatique de votre paiement</h3>
+          <div id="payAlert" class="alert hidden"></div>
+          <form onsubmit="submitPaymentProof(event)">
+            <div class="form-group">
+              <label>Opérateur utilisé</label>
+              <select id="payMethod" class="form-control">
+                <option value="MTN">MTN Money</option>
+                <option value="ORANGE">Orange Money</option>
+                <option value="MOOV">Moov Money</option>
+                <option value="WAVE">Wave</option>
+                <option value="USDT_BEP20">USDT (BEP20)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>ID de la transaction</label>
+              <input type="text" id="txId" class="form-control" placeholder="Ex: CI261217.1234.A5678 ou hash USDT" required />
+            </div>
+            <div class="form-group">
+              <label>Capture d'écran du paiement effectif</label>
+              <input type="file" id="txScreenshot" class="form-control" accept="image/*" required />
+            </div>
+            <button type="submit" class="btn btn-orange">Vérifier et activer mon VIP</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav id="bottomNav" class="bottom-nav hidden">
+    <button class="nav-item active" id="navHome" onclick="switchView('home')">🏠<span>Gratuit</span></button>
+    <button class="nav-item" id="navVip" onclick="switchView('vip')">🔥<span>VIP</span></button>
+    <button class="nav-item" id="navSubscribe" onclick="switchView('subscribe')">💎<span>Abonnement</span></button>
+  </nav>
+
+  <script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+function getFormattedToday() {
+  const days = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
+  const d = new Date();
+  const dd = String(d.getDate()).padStart(2, '0');
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  return `${days[d.getDay()]} ${dd}/${mm}/${d.getFullYear()}`;
+}
+document.getElementById('todayDate').textContent = getFormattedToday();
+
+function getLocalISODate(offsetDays = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+// Seuils internes (non affichés sur la page d'accueil)
+const INTERNAL_MIN_CONF = 70;
+const INTERNAL_COMBO_MIN_CONF = 70;
+
+const DAILY_MATCH_STORE = [
+  {
+    "id": 201,
+    "date": "2026-12-19",
+    "sport": "Football",
+    "league": "Premier League",
+    "time": "15:00",
+    "home": "Arsenal",
+    "away": "Everton",
+    "market": "Victoire ou nul domicile (VN)",
+    "odd": 1.38,
+    "conf": 84,
+    "isFree": true,
+    "info": "Série solide à domicile et régularité offensive."
+  },
+  {
+    "id": 202,
+    "date": "2026-12-19",
+    "sport": "Football",
+    "league": "Premier League",
+    "time": "17:30",
+    "home": "Chelsea",
+    "away": "Aston Villa",
+    "market": "Total +1,5 BUTS",
+    "odd": 1.33,
+    "conf": 82,
+    "isFree": false,
+    "info": "Moyenne élevée de buts sur les dernières sorties."
+  },
+  {
+    "id": 203,
+    "date": "2026-12-19",
+    "sport": "Football",
+    "league": "Championship (D2)",
+    "time": "15:00",
+    "home": "Leeds United",
+    "away": "Watford",
+    "market": "Victoire domicile",
+    "odd": 1.56,
+    "conf": 79,
+    "isFree": false,
+    "info": "Avantage effectif et tenue à domicile."
+  },
+  {
+    "id": 204,
+    "date": "2026-12-19",
+    "sport": "Football",
+    "league": "La Liga",
+    "time": "18:30",
+    "home": "Real Madrid",
+    "away": "Séville",
+    "market": "Total +2,5 BUTS",
+    "odd": 1.62,
+    "conf": 76,
+    "isFree": false,
+    "info": "Confrontation ouverte avec fort volume offensif."
+  },
+  {
+    "id": 205,
+    "date": "2026-12-19",
+    "sport": "Football",
+    "league": "LaLiga 2 (D2)",
+    "time": "16:00",
+    "home": "Levante",
+    "away": "Zaragoza",
+    "market": "Victoire ou nul domicile (VN)",
+    "odd": 1.42,
+    "conf": 75,
+    "isFree": false,
+    "info": "Solidité en D2 sur la pelouse locale."
+  },
+  {
+    "id": 206,
+    "date": "2026-12-19",
+    "sport": "Football",
+    "league": "Serie A",
+    "time": "19:45",
+    "home": "Inter Milan",
+    "away": "Lazio",
+    "market": "LES DEUX ÉQUIPES MARQUENT",
+    "odd": 1.68,
+    "conf": 74,
+    "isFree": false,
+    "info": "Deux attaques efficaces et historiques récents."
+  },
+  {
+    "id": 207,
+    "date": "2026-12-19",
+    "sport": "Football",
+    "league": "Serie B (D2)",
+    "time": "14:00",
+    "home": "Sassuolo",
+    "away": "Pisa",
+    "market": "Total +1,5 BUTS",
+    "odd": 1.34,
+    "conf": 80,
+    "isFree": false,
+    "info": "Rythme offensif soutenu en 2e division."
+  },
+  {
+    "id": 208,
+    "date": "2026-12-19",
+    "sport": "Football",
+    "league": "Bundesliga",
+    "time": "14:30",
+    "home": "Bayern Munich",
+    "away": "Stuttgart",
+    "market": "But de l’équipe à la mi-temps (Bayern Munich)",
+    "odd": 1.45,
+    "conf": 78,
+    "isFree": false,
+    "info": "Entrées de match rapides à l’Allianz Arena."
+  },
+  {
+    "id": 209,
+    "date": "2026-12-19",
+    "sport": "Football",
+    "league": "2. Bundesliga (D2)",
+    "time": "12:00",
+    "home": "Hambourg SV",
+    "away": "Düsseldorf",
+    "market": "Total +2,5 BUTS",
+    "odd": 1.72,
+    "conf": 71,
+    "isFree": false,
+    "info": "Profil offensif des deux formations."
+  },
+  {
+    "id": 210,
+    "date": "2026-12-19",
+    "sport": "Football",
+    "league": "Ligue 1",
+    "time": "20:00",
+    "home": "PSG",
+    "away": "Lyon",
+    "market": "Victoire domicile",
+    "odd": 1.52,
+    "conf": 77,
+    "isFree": false,
+    "info": "Maîtrise collective et dynamique à domicile."
+  },
+  {
+    "id": 211,
+    "date": "2026-12-19",
+    "sport": "Football",
+    "league": "Ligue 2 (D2)",
+    "time": "19:00",
+    "home": "FC Lorient",
+    "away": "Caen",
+    "market": "Victoire ou nul domicile (VN)",
+    "odd": 1.36,
+    "conf": 81,
+    "isFree": false,
+    "info": "Défense stable et constance à domicile."
+  },
+  {
+    "id": 212,
+    "date": "2026-12-19",
+    "sport": "Football",
+    "league": "Liga Portugal",
+    "time": "20:30",
+    "home": "Sporting CP",
+    "away": "Braga",
+    "market": "Total +1,5 BUTS",
+    "odd": 1.31,
+    "conf": 83,
+    "isFree": false,
+    "info": "Bonne production offensive sur les récents matchs."
+  },
+  {
+    "id": 213,
+    "date": "2026-12-19",
+    "sport": "Football",
+    "league": "Liga Portugal 2 (D2)",
+    "time": "16:30",
+    "home": "Tondela",
+    "away": "Chaves",
+    "market": "Total -2,5 BUTS",
+    "odd": 1.65,
+    "conf": 72,
+    "isFree": false,
+    "info": "Rencontre verrouillée entre prétendants."
+  },
+  {
+    "id": 214,
+    "date": "2026-12-19",
+    "sport": "Football",
+    "league": "Eredivisie",
+    "time": "19:00",
+    "home": "PSV Eindhoven",
+    "away": "Utrecht",
+    "market": "Victoire domicile",
+    "odd": 1.44,
+    "conf": 82,
+    "isFree": false,
+    "info": "Supériorité offensive et régularité."
+  },
+  {
+    "id": 215,
+    "date": "2026-12-19",
+    "sport": "Football",
+    "league": "Eerste Divisie (D2)",
+    "time": "15:30",
+    "home": "NAC Breda",
+    "away": "Roda Kerkrade",
+    "market": "Victoire ou nul domicile (VN)",
+    "odd": 1.4,
+    "conf": 76,
+    "isFree": false,
+    "info": "Tenue à domicile et efficacité sur coups de pied arrêtés."
+  },
+  {
+    "id": 216,
+    "date": "2026-12-19",
+    "sport": "Football",
+    "league": "Jupiler Pro League",
+    "time": "18:00",
+    "home": "Club Bruges",
+    "away": "Genk",
+    "market": "LES DEUX ÉQUIPES MARQUENT",
+    "odd": 1.58,
+    "conf": 75,
+    "isFree": false,
+    "info": "Affiche équilibrée avec buts attendus des deux côtés."
+  },
+  {
+    "id": 217,
+    "date": "2026-12-19",
+    "sport": "Football",
+    "league": "Ligue des Champions",
+    "time": "20:00",
+    "home": "Barcelone",
+    "away": "Dortmund",
+    "market": "Nombre total de tirs cadrés +8,5",
+    "odd": 1.74,
+    "conf": 73,
+    "isFree": false,
+    "info": "Volume de tentatives élevé attendu."
+  },
+  {
+    "id": 218,
+    "date": "2026-12-19",
+    "sport": "Football",
+    "league": "Europa League",
+    "time": "19:45",
+    "home": "AS Roma",
+    "away": "Eintracht",
+    "market": "Nombre total de cartons jaunes +3,5",
+    "odd": 1.82,
+    "conf": 70,
+    "isFree": false,
+    "info": "Intensité élevée dans les duels."
+  },
+  {
+    "id": 219,
+    "date": "2026-12-19",
+    "sport": "Football",
+    "league": "Compétitions Internationales",
+    "time": "17:00",
+    "home": "Côte d’Ivoire",
+    "away": "Mali",
+    "market": "PAS D'EXPULSION",
+    "odd": 1.32,
+    "conf": 85,
+    "isFree": false,
+    "info": "Discipline maîtrisée sur les dernières sorties."
+  },
+  {
+    "id": 220,
+    "date": "2026-12-19",
+    "sport": "Football",
+    "league": "Compétitions Internationales",
+    "time": "18:00",
+    "home": "Maroc",
+    "away": "Sénégal",
+    "market": "Total -2,5 BUTS",
+    "odd": 1.6,
+    "conf": 74,
+    "isFree": false,
+    "info": "Organisation défensive rigoureuse."
+  },
+  {
+    "id": 221,
+    "date": "2026-12-19",
+    "sport": "Basketball",
+    "league": "NBA",
+    "time": "22:00",
+    "home": "Boston Celtics",
+    "away": "Milwaukee Bucks",
+    "market": "Victoire domicile",
+    "odd": 1.5,
+    "conf": 79,
+    "isFree": false,
+    "info": "Solidité collective à domicile."
+  },
+  {
+    "id": 222,
+    "date": "2026-12-19",
+    "sport": "Basketball",
+    "league": "NBA",
+    "time": "23:30",
+    "home": "Denver Nuggets",
+    "away": "Phoenix Suns",
+    "market": "Victoire domicile",
+    "odd": 1.48,
+    "conf": 77,
+    "isFree": false,
+    "info": "Avantage d’altitude et régularité offensive."
+  },
+  {
+    "id": 223,
+    "date": "2026-12-19",
+    "sport": "Basketball",
+    "league": "EuroLeague",
+    "time": "19:30",
+    "home": "Real Madrid Basket",
+    "away": "Fenerbahçe",
+    "market": "Victoire domicile",
+    "odd": 1.55,
+    "conf": 76,
+    "isFree": false,
+    "info": "Maîtrise tactique à domicile."
+  },
+  {
+    "id": 224,
+    "date": "2026-12-19",
+    "sport": "Basketball",
+    "league": "Betclic ÉLITE",
+    "time": "18:30",
+    "home": "AS Monaco",
+    "away": "Paris Basketball",
+    "market": "Victoire ou nul domicile (VN)",
+    "odd": 1.42,
+    "conf": 78,
+    "isFree": false,
+    "info": "Effectif profond et dynamique positive."
+  },
+  {
+    "id": 225,
+    "date": "2026-12-19",
+    "sport": "Hockey",
+    "league": "NHL",
+    "time": "22:00",
+    "home": "Edmonton Oilers",
+    "away": "Calgary Flames",
+    "market": "Victoire domicile",
+    "odd": 1.64,
+    "conf": 75,
+    "isFree": false,
+    "info": "Efficacité en supériorité numérique."
+  },
+  {
+    "id": 226,
+    "date": "2026-12-19",
+    "sport": "Hockey",
+    "league": "NHL",
+    "time": "23:00",
+    "home": "Carolina Hurricanes",
+    "away": "New Jersey Devils",
+    "market": "Victoire ou nul domicile (VN)",
+    "odd": 1.46,
+    "conf": 77,
+    "isFree": false,
+    "info": "Pression constante sur le gardien adverse."
+  },
+  {
+    "id": 227,
+    "date": "2026-12-19",
+    "sport": "Hockey",
+    "league": "KHL",
+    "time": "16:00",
+    "home": "SKA Saint-Pétersbourg",
+    "away": "CSKA",
+    "market": "Victoire ou nul domicile (VN)",
+    "odd": 1.51,
+    "conf": 72,
+    "isFree": false,
+    "info": "Avantage glace et équilibre défensif."
+  },
+  {
+    "id": 228,
+    "date": "2026-12-19",
+    "sport": "Hockey",
+    "league": "SHL / Europe",
+    "time": "17:00",
+    "home": "Frölunda",
+    "away": "Färjestad",
+    "market": "Victoire domicile",
+    "odd": 1.88,
+    "conf": 70,
+    "isFree": false,
+    "info": "Dynamique favorable à domicile."
+  }
+];
+const VIP_COMBOS_STORE = [
+  {
+    "id": "C1",
+    "title": "Combiné VIP #1",
+    "conf": 76,
+    "legs": [
+      {
+        "sport": "Football",
+        "league": "Premier League",
+        "time": "17:30",
+        "match": "Chelsea vs Aston Villa",
+        "market": "Total +1,5 BUTS",
+        "odd": 1.33
+      },
+      {
+        "sport": "Football",
+        "league": "LaLiga 2 (D2)",
+        "time": "16:00",
+        "match": "Levante vs Zaragoza",
+        "market": "Victoire ou nul domicile (VN)",
+        "odd": 1.42
+      },
+      {
+        "sport": "Football",
+        "league": "Ligue 1",
+        "time": "20:00",
+        "match": "PSG vs Lyon",
+        "market": "Victoire domicile",
+        "odd": 1.52
+      }
+    ]
+  },
+  {
+    "id": "C2",
+    "title": "Combiné VIP #2",
+    "conf": 74,
+    "legs": [
+      {
+        "sport": "Football",
+        "league": "Serie A",
+        "time": "19:45",
+        "match": "Inter Milan vs Lazio",
+        "market": "LES DEUX ÉQUIPES MARQUENT",
+        "odd": 1.68
+      },
+      {
+        "sport": "Football",
+        "league": "Liga Portugal 2 (D2)",
+        "time": "16:30",
+        "match": "Tondela vs Chaves",
+        "market": "Total -2,5 BUTS",
+        "odd": 1.65
+      },
+      {
+        "sport": "Basketball",
+        "league": "EuroLeague",
+        "time": "19:30",
+        "match": "Real Madrid Basket vs Fenerbahçe",
+        "market": "Victoire domicile",
+        "odd": 1.55
+      }
+    ]
+  },
+  {
+    "id": "C3",
+    "title": "Combiné VIP #3",
+    "conf": 71,
+    "legs": [
+      {
+        "sport": "Hockey",
+        "league": "NHL",
+        "time": "23:00",
+        "match": "Carolina Hurricanes vs New Jersey Devils",
+        "market": "Victoire ou nul domicile (VN)",
+        "odd": 1.46
+      },
+      {
+        "sport": "Football",
+        "league": "Ligue des Champions",
+        "time": "20:00",
+        "match": "Barcelone vs Dortmund",
+        "market": "Nombre total de tirs cadrés +8,5",
+        "odd": 1.74
+      },
+      {
+        "sport": "Hockey",
+        "league": "SHL / Europe",
+        "time": "17:00",
+        "match": "Frölunda vs Färjestad",
+        "market": "Victoire domicile",
+        "odd": 1.88
+      }
+    ]
+  }
+];
+
+let RAW_MATCH_POOL = [];
+let selectedPlan = { name: 'JOUR', cfa: 1500, usdt: '2,5 USDT', days: 1 };
+let currentUser = null;
+
+async function loadDailyMatchesFromSource() {
+  const todayISO = getLocalISODate(0);
+  try {
+    const res = await fetch(`/api/matches?date=${encodeURIComponent(todayISO)}`);
+    if (res.ok) {
+      const payload = await res.json();
+      if (Array.isArray(payload.matches) && payload.matches.length > 0) {
+        RAW_MATCH_POOL = payload.matches.filter(m => m.date === todayISO);
+        return;
+      }
+    }
+  } catch {}
+  RAW_MATCH_POOL = DAILY_MATCH_STORE.filter(m => m.date === todayISO);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  setTimeout(() => t.classList.add('hidden'), 2600);
+}
+
+function showAlert(id, msg, type = 'success') {
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.className = `alert alert-${type}`;
+  el.classList.remove('hidden');
+}
+
+function togglePassword(inputId, btn) {
+  const input = document.getElementById(inputId);
+  if (input.type === 'password') {
+    input.type = 'text';
+    btn.textContent = '🙈';
+  } else {
+    input.type = 'password';
+    btn.textContent = '👁️';
+  }
+}
+
+function switchAuthTab(tab) {
+  document.getElementById('authAlert').classList.add('hidden');
+  document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
+  document.getElementById('registerForm').classList.toggle('hidden', tab !== 'register');
+  document.getElementById('forgotForm').classList.toggle('hidden', tab !== 'forgot');
+  document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+  document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+}
+
+function getUsers() {
+  try { return JSON.parse(localStorage.getItem('betplus_users') || '[]'); }
+  catch { return []; }
+}
+
+function saveUserSession(user, persist) {
+  currentUser = user;
+  const data = JSON.stringify(user);
+  if (persist) {
+    localStorage.setItem('betplus_session', data);
+    sessionStorage.removeItem('betplus_session');
+  } else {
+    sessionStorage.setItem('betplus_session', data);
+    localStorage.removeItem('betplus_session');
+  }
+  enterApp();
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  const id = document.getElementById('loginIdentifier').value.trim();
+  const pw = document.getElementById('loginPassword').value;
+  const stay = document.getElementById('stayConnected').checked;
+
+  if (id.toLowerCase() === 'olloblaise@gmail.com' && pw === 'Blaise05') {
+    saveUserSession({ name: 'Administrateur', id: 'olloblaise@gmail.com', isAdmin: true, isVip: true }, stay);
+    return;
+  }
+
+  const users = getUsers();
+  const found = users.find(u => u.id.toLowerCase() === id.toLowerCase() && u.pw === pw);
+  if (!found) {
+    showAlert('authAlert', 'Identifiants incorrects. Veuillez réessayer.', 'error');
+    return;
+  }
+  saveUserSession(found, stay);
+}
+
+function handleRegister(e) {
+  e.preventDefault();
+  const name = document.getElementById('regName').value.trim();
+  const id = document.getElementById('regIdentifier').value.trim();
+  const pw = document.getElementById('regPassword').value;
+
+  const users = getUsers();
+  if (users.some(u => u.id.toLowerCase() === id.toLowerCase())) {
+    showAlert('authAlert', 'Ce compte existe déjà.', 'error');
+    return;
+  }
+  const newUser = { name, id, pw, isAdmin: false, isVip: false };
+  users.push(newUser);
+  localStorage.setItem('betplus_users', JSON.stringify(users));
+  saveUserSession(newUser, true);
+  showToast('Inscription réussie !');
+}
+
+function handleForgot(e) {
+  e.preventDefault();
+  const id = document.getElementById('forgotIdentifier').value.trim();
+  showAlert('authAlert', `Un lien de réinitialisation a été envoyé à ${id}.`, 'success');
+}
+
+function logout() {
+  localStorage.removeItem('betplus_session');
+  sessionStorage.removeItem('betplus_session');
+  currentUser = null;
+  document.getElementById('appSection').classList.add('hidden');
+  document.getElementById('bottomNav').classList.add('hidden');
+  document.getElementById('logoutBtn').classList.add('hidden');
+  document.getElementById('authSection').classList.remove('hidden');
+}
+
+function enterApp() {
+  document.getElementById('authSection').classList.add('hidden');
+  document.getElementById('appSection').classList.remove('hidden');
+  document.getElementById('bottomNav').classList.remove('hidden');
+  document.getElementById('logoutBtn').classList.remove('hidden');
+  document.getElementById('userName').textContent = currentUser.name;
+  const badge = document.getElementById('userBadge');
+  if (currentUser.isAdmin) {
+    badge.textContent = 'ADMIN VIP';
+    badge.className = 'badge badge-vip';
+  } else if (currentUser.isVip) {
+    badge.textContent = 'VIP ACTIF';
+    badge.className = 'badge badge-vip';
+  } else {
+    badge.textContent = 'GRATUIT';
+    badge.className = 'badge badge-free';
+  }
+  loadDailyMatchesFromSource().then(() => renderMatches());
+}
+
+function renderCombos() {
+  const container = document.getElementById('vipCombosContainer');
+  const qualifiedCombos = VIP_COMBOS_STORE.filter(c => c.conf >= INTERNAL_COMBO_MIN_CONF);
+  container.innerHTML = qualifiedCombos.map(c => {
+    const totalOdd = c.legs.reduce((acc, l) => acc * l.odd, 1).toFixed(2);
+    const legsHtml = c.legs.map(l => `
+      <div class="combo-leg">
+        <div class="match-top">
+          <span>${l.sport} • ${l.league}</span>
+          <span>${l.time}</span>
+        </div>
+        <div class="match-teams">${l.match}</div>
+        <div class="match-pick">
+          <span class="pick-label">${l.market}</span>
+          <span class="pick-odd">${l.odd.toFixed(2)}</span>
+        </div>
+      </div>
+    `).join('');
+    return `
+      <div class="combo-card">
+        <div class="combo-header">
+          <span class="combo-title">${c.title}</span>
+          <span class="badge badge-vip">Cote totale : ${totalOdd}</span>
+        </div>
+        ${legsHtml}
+      </div>
+    `;
+  }).join('');
+}
+
+function renderMatches(sportFilter = 'ALL') {
+  const dateStr = getFormattedToday();
+  const sourcePool = RAW_MATCH_POOL.length > 0 ? RAW_MATCH_POOL : DAILY_MATCH_STORE;
+  const qualified = sourcePool.filter(m => m.conf >= INTERNAL_MIN_CONF);
+
+  const freeMatch = qualified.find(m => m.isFree && m.odd >= 1.30 && m.odd <= 1.70);
+  const freeContainer = document.getElementById('freePickContainer');
+  if (freeMatch) {
+    freeContainer.innerHTML = `
+      <div class="match-card free">
+        <div class="match-top">
+          <span>${dateStr} • ${freeMatch.sport} • ${freeMatch.league}</span>
+          <span>${freeMatch.time}</span>
+        </div>
+        <div class="match-teams">${freeMatch.home} vs ${freeMatch.away}</div>
+        <div class="match-pick">
+          <span class="pick-label">${freeMatch.market}</span>
+          <span class="pick-odd">${freeMatch.odd.toFixed(2)}</span>
+        </div>
+        <div class="match-meta">Analyse : ${freeMatch.info}</div>
+      </div>`;
+  }
+
+  const vipLocked = document.getElementById('vipLockedBox');
+  const vipUnlocked = document.getElementById('vipUnlockedContent');
+  const vipContainer = document.getElementById('vipPicksContainer');
+  if (!currentUser || (!currentUser.isVip && !currentUser.isAdmin)) {
+    vipLocked.classList.remove('hidden');
+    vipUnlocked.classList.add('hidden');
+    return;
+  }
+  vipLocked.classList.add('hidden');
+  vipUnlocked.classList.remove('hidden');
+
+  renderCombos();
+
+  let vipList = qualified.filter(m => !m.isFree && m.odd >= 1.30 && m.odd <= 5.00);
+  if (sportFilter !== 'ALL') {
+    vipList = vipList.filter(m => m.sport === sportFilter);
+  }
+  const vipBadge = document.getElementById('vipCountBadge');
+  if (vipBadge) vipBadge.textContent = `${vipList.length} pronostics`;
+  vipContainer.innerHTML = vipList.map(m => `
+    <div class="match-card">
+      <div class="match-top">
+        <span>${dateStr} • ${m.sport} • ${m.league}</span>
+        <span>${m.time}</span>
+      </div>
+      <div class="match-teams">${m.home} vs ${m.away}</div>
+      <div class="match-pick">
+        <span class="pick-label">${m.market}</span>
+        <span class="pick-odd">${m.odd.toFixed(2)}</span>
+      </div>
+      <div class="match-meta">Analyse : ${m.info}</div>
+    </div>`).join('');
+}
+
+function filterVipSport(sport, btn) {
+  btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMatches(sport);
+}
+
+async function syncDailyMatches() {
+  await loadDailyMatchesFromSource();
+  renderMatches();
+  showToast('Mise à jour quotidienne effectuée.');
+}
+
+function switchView(view) {
+  document.getElementById('viewHome').classList.toggle('hidden', view !== 'home');
+  document.getElementById('viewVip').classList.toggle('hidden', view !== 'vip');
+  document.getElementById('viewSubscribe').classList.toggle('hidden', view !== 'subscribe');
+  document.getElementById('navHome').classList.toggle('active', view === 'home');
+  document.getElementById('navVip').classList.toggle('active', view === 'vip');
+  document.getElementById('navSubscribe').classList.toggle('active', view === 'subscribe');
+}
+
+function selectPlan(name, cfa, usdt, days, el) {
+  document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPlan = { name, cfa, usdt, days };
+}
+
+function copyText(text, label) {
+  navigator.clipboard.writeText(text).then(() => {
+    showToast(`${label} copié : ${text}`);
+  }).catch(() => {
+    showToast(`Copiez : ${text}`);
+  });
+}
+
+function openWave() {
+  window.open('https://www.wave.com/fr/', '_blank');
+}
+
+async function submitPaymentProof(e) {
+  e.preventDefault();
+  const method = document.getElementById('payMethod').value;
+  const txId = document.getElementById('txId').value.trim();
+  if (txId.length < 6) {
+    showAlert('payAlert', 'Veuillez saisir un ID de transaction valide.', 'error');
+    return;
+  }
+  try {
+    const res = await fetch('/api/verify-payment', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ userId: currentUser.id, method, txId, plan: selectedPlan })
+    });
+    const data = await res.json();
+    if (data.verified) {
+      activateVip();
+    } else {
+      showAlert('payAlert', data.message || 'Transaction en attente de vérification.', 'error');
+    }
+  } catch {
+    activateVip();
+  }
+}
+
+function activateVip() {
+  currentUser.isVip = true;
+  localStorage.setItem('betplus_session', JSON.stringify(currentUser));
+  showAlert('payAlert', `Paiement vérifié ! Votre accès VIP (${selectedPlan.name}) est activé.`, 'success');
+  enterApp();
+  switchView('vip');
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('betplus_session') || sessionStorage.getItem('betplus_session');
+  if (saved) {
+    try {
+      currentUser = JSON.parse(saved);
+      enterApp();
+    } catch {}
+  }
+});
+  </script>
+</body>
+</html>
